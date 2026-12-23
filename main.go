@@ -23,6 +23,22 @@ type delivery struct {
 }
 
 func main() {
+	var group *cluster
+	var count *int
+	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "_worker":
+			worker()
+			return
+		case "cluster":
+			os.Args = append(os.Args[:1], os.Args[2:]...)
+			count = flag.Int("nodes", 4, "number of local node processes (4–64)")
+			group = &cluster{}
+			defer group.close()
+		case "simulate":
+			os.Args = append(os.Args[:1], os.Args[2:]...)
+		}
+	}
 	blocks := flag.Int("blocks", 5, "arrival blocks")
 	rate := flag.Int("rate", 3, "submissions per block")
 	size := flag.Int("bytes", 256, "payload bytes")
@@ -47,15 +63,29 @@ func main() {
 		panic(err)
 	}
 	c.Accounts[Address(pub)] = &Account{Free: math.MaxUint64}
+	if group != nil {
+		if *count < 4 || *count > 64 {
+			panic("nodes must be between 4 and 64")
+		}
+		group.launch(*count)
+	}
+	submittedAt := map[uint64]time.Time{}
+	var previous [32]byte
 	random := rng.New(rng.NewSource(*seed))
 	requests := map[uint64]request{}
 	var pool []Tx
 	var pending []delivery
 	var nonce uint64
 	if *csv {
-		fmt.Println("height,submitted,ordered,revealed,invalid,expired,executed,queued_tx,queued_batches,step_ns")
-		fmt.Fprintln(os.Stderr, "nonce,behavior,submitted,ordered,index,final,resolved,ready,executed,status")
+		extra, latency := "", ""
+		if group != nil {
+			extra = ",nodes,proposer,round_ns,json_bytes,digest,wall_ns"
+			latency = ",latency_ns"
+		}
+		fmt.Println("height,submitted,ordered,revealed,invalid,expired,executed,queued_tx,queued_batches,step_ns" + extra)
+		fmt.Fprintln(os.Stderr, "nonce,behavior,submitted,ordered,index,final,resolved,ready,executed,status"+latency)
 	}
+	epoch := time.Now()
 	for h := uint64(1); h <= uint64(*blocks) || len(pool) > 0 || len(c.queue) > 0; h++ {
 		n := 0
 		if h <= uint64(*blocks) {
@@ -91,10 +121,36 @@ func main() {
 			rs = append(rs, signReveal(priv, d.id, d.key))
 		}
 		pending = keep
+		var result ack
+		var extra string
+		var confirmed time.Time
+		if group != nil {
+			input := pool[len(pool)-n:]
+			sent := time.Now()
+			for _, t := range input {
+				submittedAt[t.Nonce] = sent
+			}
+			result, err = group.run(round{h, c.Config, Address(pub), input, rs})
+			confirmed = time.Now()
+			if err != nil {
+				panic(err)
+			}
+			extra = fmt.Sprintf(",%d,%d,%d,%d,%x", *count, leader(h, *count), confirmed.Sub(sent).Nanoseconds(), result.Payload, result.Digest)
+			extra += fmt.Sprintf(",%d", confirmed.Sub(epoch).Nanoseconds())
+			if !*csv {
+				fmt.Printf("nodes=%d proposer=%d round=%s json_bytes=%d digest=%x\n", *count, leader(h, *count), confirmed.Sub(sent), result.Payload, result.Digest[:6])
+			}
+		}
 		before := append([]*Batch(nil), c.queue...)
 		start := time.Now()
 		b := c.Step(pool, rs)
 		elapsed := time.Since(start)
+		if group != nil {
+			previous = stateDigest(previous, b, c, Address(pub))
+			if previous != result.Digest {
+				panic("reference replay mismatch")
+			}
+		}
 		if len(pool) > 0 && len(b.Ordering) == 0 {
 			panic("no admissible transaction")
 		}
@@ -107,7 +163,7 @@ func main() {
 			}
 		}
 		if *csv {
-			fmt.Printf("%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\n", h, n, len(b.Ordering), len(b.Decryption)-b.Invalid, b.Invalid, b.Expired, len(b.Execution), len(pool), len(c.queue), elapsed.Nanoseconds())
+			fmt.Printf("%d,%d,%d,%d,%d,%d,%d,%d,%d,%d%s\n", h, n, len(b.Ordering), len(b.Decryption)-b.Invalid, b.Invalid, b.Expired, len(b.Execution), len(pool), len(c.queue), elapsed.Nanoseconds(), extra)
 		} else {
 			fmt.Printf("block=%d ordered=%d accepted_keys=%d invalid=%d expired=%d waiting=%d\n", h, len(b.Ordering), len(b.Decryption), b.Invalid, b.Expired, len(c.queue))
 			for _, r := range b.Execution {
@@ -121,12 +177,20 @@ func main() {
 			for i, e := range q.Entries {
 				req := requests[e.Tx.Nonce]
 				delete(requests, e.Tx.Nonce)
+				latency := ""
+				if group != nil {
+					latency = ","
+					if e.Status == Executed || e.Status == Reverted {
+						latency += fmt.Sprint(confirmed.Sub(submittedAt[e.Tx.Nonce]).Nanoseconds())
+					}
+					delete(submittedAt, e.Tx.Nonce)
+				}
 				var end uint64
 				if e.Status == Executed || e.Status == Reverted {
 					end = h
 				}
 				if *csv {
-					fmt.Fprintf(os.Stderr, "%d,%s,%d,%d,%d,%d,%d,%d,%d,%s\n", e.Tx.Nonce, req.behavior, req.submitted, q.Height, i, q.Final, e.Resolved, q.ReadyAt, end, e.Status)
+					fmt.Fprintf(os.Stderr, "%d,%s,%d,%d,%d,%d,%d,%d,%d,%s%s\n", e.Tx.Nonce, req.behavior, req.submitted, q.Height, i, q.Final, e.Resolved, q.ReadyAt, end, e.Status, latency)
 				}
 			}
 		}

@@ -72,3 +72,37 @@ pool and sorting cost. Check queue growth before calling any result steady.
   and per-batch early readiness (ready < final + window). Summarize each
   seed separately, then give median and range across seeds.
 - These results cannot establish distributed TPS or network latency.
+
+## Local multi-process experiments (planned, not yet run)
+
+The original command and the optional simulate subcommand use one process.
+Cluster mode defaults to four workers. For a matched scaling experiment:
+
+    go build -o /tmp/mevless-local .
+    for n in 4 8 12; do
+      /tmp/mevless-local cluster -nodes "$n" -csv -blocks 1100 -rate 500 -seed 1 > "blocks-$n.csv" 2> "tx-$n.csv" || break
+    done
+
+Start with a short smoke run using default load. Repeat with seeds 1–5
+and unique filenames. TestReplicaAgreement exercises replica logic in memory
+including rejection of missing execution records. It does not launch processes.
+
+The parent is a workload driver and separate reference replay. It sends new
+transactions and eligible keys to all workers on ephemeral loopback HTTP ports.
+Each child maintains its own pool and chain, staging the next transition from
+identical inputs. Proposer (height - 1) modulo N broadcasts its full block.
+Peers require exact equality with their independently computed block and a
+rolling SHA-256 digest over prior digest, block, account, fees and active queue.
+Any discrepancy or unavailable participant aborts the run. There is no fork
+recovery, Byzantine consensus, WAN emulation or fixed wall-clock block time.
+The experiment measures synchronous replication on one shared host.
+
+Cluster CSV adds nodes, zero-based proposer, round_ns (input dispatch through
+all acknowledgments), json_bytes (aggregate request and response bodies,
+excluding headers), digest and cumulative wall_ns at acknowledgment. For
+heights 101–1100 divide executed count by (wall_ns[1100]-wall_ns[100])/1e9
+for whole-harness TPS including driver and reference replay between rounds.
+step_ns is the parent's separate reference run. Report latency_ns percentiles
+from dispatch to acknowledgment of execution for executed transactions only.
+Compare JSON bytes per execution and round time across node counts. Compare
+digests within a run only; encryption randomness changes them across runs.
