@@ -27,6 +27,9 @@ func main() {
 	var count *int
 	if len(os.Args) > 1 {
 		switch os.Args[1] {
+		case "wan":
+			wan()
+			return
 		case "_worker":
 			worker()
 			return
@@ -34,6 +37,7 @@ func main() {
 			os.Args = append(os.Args[:1], os.Args[2:]...)
 			count = flag.Int("nodes", 4, "number of local node processes (4–64)")
 			group = &cluster{}
+			flag.DurationVar(&group.PeerDelay, "peer-delay", 0, "one-way proposal and acknowledgment delay, e.g. 20ms")
 			defer group.close()
 		case "simulate":
 			os.Args = append(os.Args[:1], os.Args[2:]...)
@@ -66,6 +70,9 @@ func main() {
 	if group != nil {
 		if *count < 4 || *count > 64 {
 			panic("nodes must be between 4 and 64")
+		}
+		if group.PeerDelay < 0 || group.PeerDelay > time.Second {
+			panic("peer-delay must be 0 to 1s")
 		}
 		group.launch(*count)
 	}

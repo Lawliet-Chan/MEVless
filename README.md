@@ -106,3 +106,80 @@ step_ns is the parent's separate reference run. Report latency_ns percentiles
 from dispatch to acknowledgment of execution for executed transactions only.
 Compare JSON bytes per execution and round time across node counts. Compare
 digests within a run only; encryption randomness changes them across runs.
+
+## One-command local benchmark
+
+From the repository root with Go 1.22+ and Bash 3.2+ (macOS built-in utilities):
+
+    ./scripts/bench.sh
+
+Build once, then run 4, 8 and 12 native processes sequentially by cluster size.
+The quick check uses 10 warm-up and 30 measured blocks, 50 transactions/block,
+256-byte payloads, one honest sender, one seed and no added delay. No Docker,
+privileged traffic shaping, remote hosts or fixed listening ports are needed.
+
+    ./scripts/bench.sh --delay-ms 0 20 50
+    ./scripts/bench.sh --nodes 4 8 12 --warmup 100 --blocks 1000 --rate 500 --repeat 5
+
+Repeated runs use matched seeds and reverse case order on alternating seeds.
+Each invocation creates results/<UTC timestamp>/ with run.json, summary.csv
+and per-case blocks.csv and tx.csv. Stop on failure; diagnostic stderr shares
+tx.csv. Generated results are ignored by Git. The script expects all submissions
+to execute after drain. It is for the all-honest workload only.
+
+harness_tps counts executions in measured heights divided by elapsed wall time.
+Latency percentiles use nearest ranks over submissions at those heights,
+including drain outcomes. mean_round_ms excludes client generation and parent
+replay. json_bytes sums application bodies in measured rounds.
+
+--delay-ms D adds D milliseconds before each parallel /accept request and
+another D before processing its reply (roughly 2D per round). Driver requests
+and key delivery remain unchanged. This sensitivity study does not simulate
+packet loss, bandwidth, jitter, independent block clocks or missed deadlines.
+Do not interpret harness TPS as deployed WAN throughput.
+
+## Docker + Linux NetEm (separate WAN experiment)
+
+Requires a running Docker Linux engine with sch_netem, NET_ADMIN inside
+containers and access to build the image. No host tc, privileged containers,
+published ports, Compose or Python required. Run from this repository:
+
+    ./scripts/wan.sh local 4
+    ./scripts/wan.sh d50 4 8 12
+    BLOCKS=100 RATE=50 SLOT_MS=500 FINALITY=1 WINDOW=2 ./scripts/wan.sh jitter 4
+
+Default sizes are 4, 8, 12 sequentially. docker/profiles.tsv specifies
+one-way egress delay, normal jitter, independent packet loss (%) and Mbit/s
+(0 disables rate shaping). Start with local, then d10/d25/d50/d100. Compare
+jitter, loss and limited separately against d50. These are synthetic profiles.
+The script builds once, creates an isolated internal bridge per case and
+removes only the containers and network it creates. The built image remains.
+Every replica and the client apply tc to eth0; unsupported qdiscs abort the
+run. Do not also use native -peer-delay. Check probe.txt (four client→node0
+pings; nominal added RTT ≈ twice the configured delay) and qdisc.txt for
+actual queue drops. All workers share a host and Linux VM.
+
+The client sends RATE new 256-byte transactions per SLOT_MS interval for
+BLOCKS intervals (defaults 20, 1000, 20), independently of acknowledgments.
+A synthetic sender uses fresh crypto randomness and uniform fees. The
+proposer waits for its scheduled timestamp without locking its pool, then
+selects locally arrived messages. Each peer replays the proposed contents,
+even when its own pool differs. Any rejection stops the run. This is a
+trusted driver with a rotating proposer and all-peer barrier, not BFT.
+After FINALITY further acknowledged heights (default 1), the client sends
+keys asynchronously. Only keys included in the next WINDOW heights (default
+4) count. Slow rounds skip clock slots, not heights. A late scheduling RPC
+can delay selection. The driver and control RPCs share the shaped network.
+TCP retransmission may turn loss into delay. No guarantee of independent
+block progress if a replica stalls.
+
+In results/wan-*/n*/ inspect config.txt, blocks.csv, tx.csv and outcomes.txt.
+Unlike native bench, expired transactions are valid outcomes. Report expiry
+fraction separately; filter status=executed for latency_ns (client transaction
+preparation to execution acknowledgment). slot_to_ack_ns includes late
+starts. Sum executed over a declared steady interval and divide by its
+wall_ns difference in seconds for harness TPS. Exclude drain from throughput.
+peer_json_bytes counts block broadcasts and acknowledgments, client_bytes
+counts transaction and key requests plus replies. Both exclude control traffic
+and transport overhead. Do not pool with native benchmark CSVs. No fixed
+network seed or real Internet measurements are implied.

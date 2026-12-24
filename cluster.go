@@ -16,9 +16,10 @@ import (
 )
 
 type cluster struct {
-	Peers   []string
-	Token   string
-	workers []*exec.Cmd
+	Peers     []string
+	PeerDelay time.Duration
+	Token     string
+	workers   []*exec.Cmd
 }
 type round struct {
 	Height uint64
@@ -93,6 +94,10 @@ func (g *cluster) post(i int, path string, body []byte) (ack, int, error) {
 		return a, 0, err
 	}
 	req.Header.Set("Authorization", g.Token)
+	// Delay only proposer-to-replica traffic, never driver control calls.
+	if path == "/accept" {
+		time.Sleep(g.PeerDelay)
+	}
 	resp, err := transport.Do(req)
 	if err != nil {
 		return a, 0, err
@@ -104,6 +109,9 @@ func (g *cluster) post(i int, path string, body []byte) (ack, int, error) {
 	}
 	if resp.StatusCode != 200 {
 		return a, 0, fmt.Errorf("node %d %s: %s", i, path, data)
+	}
+	if path == "/accept" {
+		time.Sleep(g.PeerDelay)
 	}
 	err = json.Unmarshal(data, &a)
 	return a, len(body) + len(data) + a.Payload, err
