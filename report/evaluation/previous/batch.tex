@@ -1,0 +1,10 @@
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Miner processing time in milliseconds for 256-byte payloads. Phase means and total mean $\pm$ sample SD over ten runs.}\label{tab:mevless-batch}
+\begin{tabular}{rrrrr}\hline
+Batch & Order & Verify and decrypt & Log & Total \\ \hline
+32 & 1.588 & 1.568 & 0.004 & $3.160 \pm 0.304$ \\
+128 & 6.132 & 6.212 & 0.010 & $12.355 \pm 0.669$ \\
+512 & 24.074 & 24.442 & 0.034 & $48.550 \pm 0.677$ \\
+1024 & 49.682 & 49.821 & 0.075 & $99.578 \pm 5.087$ \\
+2048 & 105.815 & 98.323 & 0.250 & $204.388 \pm 24.031$ \\
+\hline\end{tabular}\end{table}

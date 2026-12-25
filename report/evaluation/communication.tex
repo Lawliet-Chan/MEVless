@@ -1,0 +1,13 @@
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Mean JSON bytes per transaction over ten samples. CR uses a signed salted commitment and a signed opening. Total includes both phases.}\label{tab:mevless-comm}
+\begin{tabular}{rrrrr}\hline
+ & \multicolumn{2}{c}{Reveal} & \multicolumn{2}{c}{Total} \\
+Payload (B) & CR & MEVless & CR & MEVless \\ \hline
+128 & 433.2 & 247.5 & 828.8 & 868.5 \\
+256 & 606.4 & 246.3 & 1004.0 & 1038.9 \\
+512 & 944.4 & 247.4 & 1339.9 & 1381.4 \\
+1024 & 1627.6 & 247.6 & 2024.9 & 2065.1 \\
+2048 & 2992.5 & 247.2 & 3390.1 & 3428.2 \\
+4096 & 5726.7 & 247.7 & 6122.8 & 6163.8 \\
+8192 & 11185.5 & 247.0 & 11584.2 & 11620.2 \\
+\hline\end{tabular}\end{table}

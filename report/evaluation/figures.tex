@@ -1,0 +1,153 @@
+\documentclass{article}
+\usepackage[paperwidth=440pt,paperheight=480pt,margin=0pt]{geometry}
+\usepackage{xcolor,pict2e}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{172D44}
+\definecolor{muted}{HTML}{475E72}
+\definecolor{teal}{HTML}{00766F}
+\definecolor{rust}{HTML}{B44A20}
+\definecolor{grid}{HTML}{D6E1E6}
+\definecolor{light}{HTML}{EFF5F7}
+\begin{document}
+\sffamily\setlength{\parindent}{0pt}
+\noindent\begin{picture}(440,475)(0,5)%
+\put(24,459){\makebox(0,0)[l]{\color{teal}\fontsize{9}{11}\selectfont MEVless  /  FIGURE 2}}%
+\put(24,436){\makebox(0,0)[l]{\color{ink}\fontsize{17}{19}\selectfont \textbf{Impact of Pipelining}}}%
+\put(24,414){\makebox(0,0)[l]{\color{muted}\fontsize{10}{12}\selectfont Execution throughput (tx/block)}}%
+{\color{grid}\linethickness{0.55pt}\Line(54,236)(402,236)}%
+\put(46,236){\makebox(0,0)[r]{\color{muted}\fontsize{9}{11}\selectfont 0}}%
+{\color{grid}\linethickness{0.55pt}\Line(54,268.6857142857143)(402,268.6857142857143)}%
+\put(46,268.6857142857143){\makebox(0,0)[r]{\color{muted}\fontsize{9}{11}\selectfont 128}}%
+{\color{grid}\linethickness{0.55pt}\Line(54,301.37142857142857)(402,301.37142857142857)}%
+\put(46,301.37142857142857){\makebox(0,0)[r]{\color{muted}\fontsize{9}{11}\selectfont 256}}%
+{\color{grid}\linethickness{0.55pt}\Line(54,334.0571428571429)(402,334.0571428571429)}%
+\put(46,334.0571428571429){\makebox(0,0)[r]{\color{muted}\fontsize{9}{11}\selectfont 384}}%
+{\color{grid}\linethickness{0.55pt}\Line(54,366.74285714285713)(402,366.74285714285713)}%
+\put(46,366.74285714285713){\makebox(0,0)[r]{\color{muted}\fontsize{9}{11}\selectfont 512}}%
+\put(59,223){\makebox(0,0)[c]{\color{muted}\fontsize{9}{11}\selectfont 1}}%
+\put(143,223){\makebox(0,0)[c]{\color{muted}\fontsize{9}{11}\selectfont 2}}%
+\put(227,223){\makebox(0,0)[c]{\color{muted}\fontsize{9}{11}\selectfont 4}}%
+\put(311,223){\makebox(0,0)[c]{\color{muted}\fontsize{9}{11}\selectfont 8}}%
+\put(395,223){\makebox(0,0)[c]{\color{muted}\fontsize{9}{11}\selectfont 16}}%
+\put(228,206){\makebox(0,0)[c]{\color{muted}\fontsize{9}{11}\selectfont Revelation Window $\ell$ (blocks, log scale)}}%
+{\color{rust}\linethickness{1.6pt}\Line(59,279.58180357142857)(143,268.6857142857143)}%
+{\color{rust}\linethickness{1.6pt}\Line(143,268.6857142857143)(227,257.789625)}%
+{\color{rust}\linethickness{1.6pt}\Line(227,257.789625)(311,249.0742857142857)}%
+{\color{rust}\linethickness{1.6pt}\Line(311,249.0742857142857)(395,243.26235714285716)}%
+\put(59,279.58180357142857){\color{rust}\makebox(0,0){\rule{5pt}{5pt}}}%
+\put(143,268.6857142857143){\color{rust}\makebox(0,0){\rule{5pt}{5pt}}}%
+\put(227,257.789625){\color{rust}\makebox(0,0){\rule{5pt}{5pt}}}%
+\put(311,249.0742857142857){\color{rust}\makebox(0,0){\rule{5pt}{5pt}}}%
+\put(395,243.26235714285716){\color{rust}\makebox(0,0){\rule{5pt}{5pt}}}%
+\put(32,395){\color{rust}\makebox(0,0){\rule{5pt}{5pt}}}%
+\put(40,395){\makebox(0,0)[l]{\color{rust}\fontsize{10}{12}\selectfont Without Pipelining}}%
+{\color{teal}\linethickness{1.6pt}\Line(59,366.74285714285713)(143,366.74285714285713)}%
+{\color{teal}\linethickness{1.6pt}\Line(143,366.74285714285713)(227,366.74285714285713)}%
+{\color{teal}\linethickness{1.6pt}\Line(227,366.74285714285713)(311,366.74285714285713)}%
+{\color{teal}\linethickness{1.6pt}\Line(311,366.74285714285713)(395,366.74285714285713)}%
+\put(59,366.74285714285713){\color{teal}\circle*{5.6}}%
+\put(143,366.74285714285713){\color{teal}\circle*{5.6}}%
+\put(227,366.74285714285713){\color{teal}\circle*{5.6}}%
+\put(311,366.74285714285713){\color{teal}\circle*{5.6}}%
+\put(395,366.74285714285713){\color{teal}\circle*{5.6}}%
+\put(210,395){\color{teal}\circle*{5.6}}%
+\put(218,395){\makebox(0,0)[l]{\color{teal}\fontsize{10}{12}\selectfont With Pipelining}}%
+{\color{ink}\linethickness{0.8pt}\Line(24,189)(416,189)}%
+\put(72,176){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont \textbf{$\ell$ (blocks)}}}%
+\put(204,176){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont \textbf{Without Pipelining}}}%
+\put(350,176){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont \textbf{With Pipelining}}}%
+\put(24,146){\color{light}\rule{392pt}{18pt}}%
+\put(72,155){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont 1}}%
+\put(204,155){\makebox(0,0)[c]{\color{rust}\fontsize{10}{12}\selectfont 170.67}}%
+\put(350,155){\makebox(0,0)[c]{\color{teal}\fontsize{10}{12}\selectfont 512.00}}%
+\put(72,137){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont 2}}%
+\put(204,137){\makebox(0,0)[c]{\color{rust}\fontsize{10}{12}\selectfont 128.00}}%
+\put(350,137){\makebox(0,0)[c]{\color{teal}\fontsize{10}{12}\selectfont 512.00}}%
+\put(24,110){\color{light}\rule{392pt}{18pt}}%
+\put(72,119){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont 4}}%
+\put(204,119){\makebox(0,0)[c]{\color{rust}\fontsize{10}{12}\selectfont 85.33}}%
+\put(350,119){\makebox(0,0)[c]{\color{teal}\fontsize{10}{12}\selectfont 512.00}}%
+\put(72,101){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont 8}}%
+\put(204,101){\makebox(0,0)[c]{\color{rust}\fontsize{10}{12}\selectfont 51.20}}%
+\put(350,101){\makebox(0,0)[c]{\color{teal}\fontsize{10}{12}\selectfont 512.00}}%
+\put(24,74){\color{light}\rule{392pt}{18pt}}%
+\put(72,83){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont 16}}%
+\put(204,83){\makebox(0,0)[c]{\color{rust}\fontsize{10}{12}\selectfont 28.44}}%
+\put(350,83){\makebox(0,0)[c]{\color{teal}\fontsize{10}{12}\selectfont 512.00}}%
+{\color{ink}\linethickness{0.55pt}\Line(24,71)(416,71)}%
+\put(24,55){\makebox(0,0)[l]{\color{muted}\fontsize{9}{11}\selectfont Early termination is disabled in both configurations.}}%
+\put(24,39){\makebox(0,0)[l]{\color{muted}\fontsize{9}{11}\selectfont 512 transactions per batch. Finality delay: 1 block. Keys arrive at first eligibility.}}%
+\put(24,23){\makebox(0,0)[l]{\color{muted}\fontsize{8.5}{10.5}\selectfont 36 warm-up blocks and 180 measured blocks per configuration.}}%
+\end{picture}\newpage
+\noindent\begin{picture}(440,475)(0,5)%
+\put(24,459){\makebox(0,0)[l]{\color{teal}\fontsize{9}{11}\selectfont MEVless  /  FIGURE 3}}%
+\put(24,436){\makebox(0,0)[l]{\color{ink}\fontsize{17}{19}\selectfont \textbf{Impact of Early Termination}}}%
+\put(24,414){\makebox(0,0)[l]{\color{muted}\fontsize{10}{12}\selectfont Execution latency from ordering to execution (blocks)}}%
+{\color{grid}\linethickness{0.55pt}\Line(54,236)(402,236)}%
+\put(46,236){\makebox(0,0)[r]{\color{muted}\fontsize{9}{11}\selectfont 0}}%
+{\color{grid}\linethickness{0.55pt}\Line(54,264.6)(402,264.6)}%
+\put(46,264.6){\makebox(0,0)[r]{\color{muted}\fontsize{9}{11}\selectfont 4}}%
+{\color{grid}\linethickness{0.55pt}\Line(54,293.2)(402,293.2)}%
+\put(46,293.2){\makebox(0,0)[r]{\color{muted}\fontsize{9}{11}\selectfont 8}}%
+{\color{grid}\linethickness{0.55pt}\Line(54,321.8)(402,321.8)}%
+\put(46,321.8){\makebox(0,0)[r]{\color{muted}\fontsize{9}{11}\selectfont 12}}%
+{\color{grid}\linethickness{0.55pt}\Line(54,350.4)(402,350.4)}%
+\put(46,350.4){\makebox(0,0)[r]{\color{muted}\fontsize{9}{11}\selectfont 16}}%
+{\color{grid}\linethickness{0.55pt}\Line(54,379)(402,379)}%
+\put(46,379){\makebox(0,0)[r]{\color{muted}\fontsize{9}{11}\selectfont 20}}%
+\put(59,223){\makebox(0,0)[c]{\color{muted}\fontsize{9}{11}\selectfont 1}}%
+\put(143,223){\makebox(0,0)[c]{\color{muted}\fontsize{9}{11}\selectfont 2}}%
+\put(227,223){\makebox(0,0)[c]{\color{muted}\fontsize{9}{11}\selectfont 4}}%
+\put(311,223){\makebox(0,0)[c]{\color{muted}\fontsize{9}{11}\selectfont 8}}%
+\put(395,223){\makebox(0,0)[c]{\color{muted}\fontsize{9}{11}\selectfont 16}}%
+\put(228,206){\makebox(0,0)[c]{\color{muted}\fontsize{9}{11}\selectfont Revelation Window $\ell$ (blocks, log scale)}}%
+{\color{rust}\linethickness{1.6pt}\Line(59,250.3)(143,257.45)}%
+{\color{rust}\linethickness{1.6pt}\Line(143,257.45)(227,271.75)}%
+{\color{rust}\linethickness{1.6pt}\Line(227,271.75)(311,300.35)}%
+{\color{rust}\linethickness{1.6pt}\Line(311,300.35)(395,357.55)}%
+\put(59,250.3){\color{rust}\makebox(0,0){\rule{5pt}{5pt}}}%
+\put(143,257.45){\color{rust}\makebox(0,0){\rule{5pt}{5pt}}}%
+\put(227,271.75){\color{rust}\makebox(0,0){\rule{5pt}{5pt}}}%
+\put(311,300.35){\color{rust}\makebox(0,0){\rule{5pt}{5pt}}}%
+\put(395,357.55){\color{rust}\makebox(0,0){\rule{5pt}{5pt}}}%
+\put(32,395){\color{rust}\makebox(0,0){\rule{5pt}{5pt}}}%
+\put(40,395){\makebox(0,0)[l]{\color{rust}\fontsize{10}{12}\selectfont Without Early Termination}}%
+{\color{teal}\linethickness{1.6pt}\Line(59,250.3)(143,250.3)}%
+{\color{teal}\linethickness{1.6pt}\Line(143,250.3)(227,250.3)}%
+{\color{teal}\linethickness{1.6pt}\Line(227,250.3)(311,250.3)}%
+{\color{teal}\linethickness{1.6pt}\Line(311,250.3)(395,250.3)}%
+\put(59,250.3){\color{teal}\circle*{5.6}}%
+\put(143,250.3){\color{teal}\circle*{5.6}}%
+\put(227,250.3){\color{teal}\circle*{5.6}}%
+\put(311,250.3){\color{teal}\circle*{5.6}}%
+\put(395,250.3){\color{teal}\circle*{5.6}}%
+\put(210,395){\color{teal}\circle*{5.6}}%
+\put(218,395){\makebox(0,0)[l]{\color{teal}\fontsize{10}{12}\selectfont With Early Termination}}%
+{\color{ink}\linethickness{0.8pt}\Line(24,189)(416,189)}%
+\put(72,176){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont \textbf{$\ell$ (blocks)}}}%
+\put(204,176){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont \textbf{Without Early Termination}}}%
+\put(350,176){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont \textbf{With Early Termination}}}%
+\put(24,146){\color{light}\rule{392pt}{18pt}}%
+\put(72,155){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont 1}}%
+\put(204,155){\makebox(0,0)[c]{\color{rust}\fontsize{10}{12}\selectfont 2}}%
+\put(350,155){\makebox(0,0)[c]{\color{teal}\fontsize{10}{12}\selectfont 2}}%
+\put(72,137){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont 2}}%
+\put(204,137){\makebox(0,0)[c]{\color{rust}\fontsize{10}{12}\selectfont 3}}%
+\put(350,137){\makebox(0,0)[c]{\color{teal}\fontsize{10}{12}\selectfont 2}}%
+\put(24,110){\color{light}\rule{392pt}{18pt}}%
+\put(72,119){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont 4}}%
+\put(204,119){\makebox(0,0)[c]{\color{rust}\fontsize{10}{12}\selectfont 5}}%
+\put(350,119){\makebox(0,0)[c]{\color{teal}\fontsize{10}{12}\selectfont 2}}%
+\put(72,101){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont 8}}%
+\put(204,101){\makebox(0,0)[c]{\color{rust}\fontsize{10}{12}\selectfont 9}}%
+\put(350,101){\makebox(0,0)[c]{\color{teal}\fontsize{10}{12}\selectfont 2}}%
+\put(24,74){\color{light}\rule{392pt}{18pt}}%
+\put(72,83){\makebox(0,0)[c]{\color{ink}\fontsize{10}{12}\selectfont 16}}%
+\put(204,83){\makebox(0,0)[c]{\color{rust}\fontsize{10}{12}\selectfont 17}}%
+\put(350,83){\makebox(0,0)[c]{\color{teal}\fontsize{10}{12}\selectfont 2}}%
+{\color{ink}\linethickness{0.55pt}\Line(24,71)(416,71)}%
+\put(24,55){\makebox(0,0)[l]{\color{muted}\fontsize{9}{11}\selectfont Pipelining is enabled in both configurations.}}%
+\put(24,39){\makebox(0,0)[l]{\color{muted}\fontsize{9}{11}\selectfont 512 transactions per batch. Finality delay: 1 block. Keys arrive at first eligibility.}}%
+\put(24,23){\makebox(0,0)[l]{\color{muted}\fontsize{8.5}{10.5}\selectfont 36 warm-up blocks and 180 measured blocks per configuration.}}%
+\end{picture}\newpage
+\end{document}

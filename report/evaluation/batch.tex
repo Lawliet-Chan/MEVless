@@ -1,0 +1,10 @@
+\begin{table}[htbp]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Batch costs for 256-byte payloads. Verification includes revelation signatures and key commitments. Phase means and total mean $\pm$ sample SD over ten runs.}\label{tab:mevless-batch}
+\begin{tabular}{rrrr}\hline
+Batch size & Verification (ms) & Decryption (ms) & Total (ms) \\ \hline
+32 & 1.463 & 0.020 & $1.484 \pm 0.047$ \\
+128 & 5.816 & 0.078 & $5.894 \pm 0.118$ \\
+512 & 23.276 & 0.324 & $23.601 \pm 0.310$ \\
+1024 & 47.650 & 1.315 & $48.965 \pm 5.883$ \\
+2048 & 93.284 & 1.612 & $94.896 \pm 1.324$ \\
+\hline\end{tabular}\end{table}
