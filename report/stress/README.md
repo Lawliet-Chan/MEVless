@@ -1,0 +1,7 @@
+Run from project root with Go 1.26.2 and Python 3:
+    
+    STRESS=1 go test -count=1 ./...
+    (cd report/stress && python3 summarize.py)
+
+Overwrites runs.csv and summary.csv. Counts only, no cryptography or wall time in sweep. One batch of 512 per height, finality 1, keys eligible i+2 through i+1+window. Oldest first, immediate completion or expiry after last service. FIFO whole batches authorize 2 gas per revealed entry and consume 1. Gas 1024 or 2048 permits one or three full batches per block respectively after actual gas accounting. No other errors. Seed 1–10 drives block omission, seed+100 drives independent per-entry withholding, matched across settings. Omitted blocks record no keys but execute normally. Withholding and congestion swept separately.
+Runs report counts for batches ordered at heights 101–10100 followed to completion. expired_pct excludes intentional withholding. Delay and queue_delay (after readiness) in blocks weighted by executed entries. P95 nearest rank per run. early_pct counts batches ready before deadline. tx_block counts executed entries during heights 101–10100 including warm-up carry-in, excluding drain. Summary means and approximate two-sided Student t 95% half widths over ten runs. Zero observations do not bound rare events. TestStressMatchesChain compares against Chain.Step. TestStressImpulse checks heights for a single withheld entry in batch 10 of 100.
