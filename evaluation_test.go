@@ -130,12 +130,8 @@ func TestPaperEvaluation(t *testing.T) {
 				}
 				c.Height = h
 				b := Block{Height: h}
-				c.order(&b, tx)
 				c.resolve(&b, due[h])
 				delete(due, h)
-				if len(b.Ordering) > 0 {
-					due[h+2] = reveal(b, keys)
-				}
 				// Disable early completion without delaying authentication.
 				if mode != "full" {
 					for _, q := range c.queue {
@@ -145,6 +141,10 @@ func TestPaperEvaluation(t *testing.T) {
 					}
 				}
 				c.execute(&b)
+				c.order(&b, tx)
+				if len(b.Ordering) > 0 {
+					due[h+2] = reveal(b, keys)
+				}
 				if b.Expired+b.Invalid != 0 || len(b.Ordering) != len(tx) {
 					t.Fatal("unexpected outcome")
 				}

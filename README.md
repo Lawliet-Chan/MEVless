@@ -3,6 +3,8 @@
 Go 1.22+ single-process research prototype. No EVM, network or consensus client.
 Block heights model time. One synthetic sender submits signed AES-256-GCM
 ciphertexts with SHA-256 key commitments. Ed25519 authenticates both messages.
+Each block processes revelations and expirations, executes eligible batches,
+then admits new transactions using the updated balances, including refunds.
 The miner sorts by decreasing prepaid fee (stable ties), locks reserve and
 rejects repeated sender nonces. For ordering height i, finality F and window W,
 reveals are eligible at i+F+1 through i+F+W inclusive. A signed wrong key

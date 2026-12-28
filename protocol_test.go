@@ -93,3 +93,29 @@ func BenchmarkCrypto(b *testing.B) {
 		}
 	})
 }
+
+func TestSameBlockRefunds(t *testing.T) {
+	for _, mode := range []string{"execution", "expiration"} {
+		t.Run(mode, func(t *testing.T) {
+			p, c := fixture()
+			old, key := encrypt(p, 1, 1, 31, nil)
+			next, _ := encrypt(p, 2, 1, 31, nil)
+			acc := c.Accounts[old.Sender]
+			acc.Free = 63 // Only 31 remains until the old reserve is settled.
+			c.Step([]Tx{old}, nil)
+			c.Step(nil, nil)
+			var reveals []Reveal
+			if mode == "execution" {
+				reveals = []Reveal{signReveal(p, Ref{1, 0}, key)}
+			} else {
+				for c.Height+1 < c.queue[0].Deadline {
+					c.Step(nil, nil)
+				}
+			}
+			b := c.Step([]Tx{next}, reveals)
+			if len(b.Ordering) != 1 || acc.Locked != 31 || acc.Free+acc.Locked+c.Fees != 63 {
+				t.Fatalf("refund not applied before admission: %+v", acc)
+			}
+		})
+	}
+}

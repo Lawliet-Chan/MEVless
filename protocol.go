@@ -189,8 +189,8 @@ func (c *Chain) execute(b *Block) {
 func (c *Chain) Step(txs []Tx, rs []Reveal) Block {
 	c.Height++
 	b := Block{Height: c.Height}
-	c.order(&b, txs)
 	c.resolve(&b, rs)
 	c.execute(&b)
+	c.order(&b, txs)
 	return b
 }
